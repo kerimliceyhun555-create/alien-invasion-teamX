@@ -27,12 +27,12 @@ def check_keyup_events(event, ship) -> None:
 def fire_bullet(ai_settings, screen, ship, bullets) -> None:
     """İcazə verilən limit daxilində yeni güllə yaradır və qrupa əlavə edir."""
     if len(bullets) < ai_settings.bullets_allowed:
-        new_bullet = Bullet(ai_settings, screen, ship)
+        new_bullet = Bullet(ai_settings, screen, ship, bullets)  # Mövcud güllə sayına görə rəng seçimi
         bullets.add(new_bullet)
 
 
 def check_events(ai_settings, screen, ship, bullets) -> None:
-    """Klaviatura və pəncərə hadisələrini izləyir."""
+    """Klaviatura və siçan hadisələrini izləyir."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -44,18 +44,20 @@ def check_events(ai_settings, screen, ship, bullets) -> None:
 
 
 def update_bullets(bullets) -> None:
-    """Güllələrin mövqeyini yeniləyir və ekrandan çıxan güllələri silir."""
+    """Güllələrin mövqeyini yeniləyir və ekrandan çıxan köhnə güllələri silir."""
     bullets.update()
 
+    # Ekrandan yuxarı çıxan güllələri qrupdan silir.
     for bullet in bullets.copy():
         if bullet.rect.bottom <= 0:
             bullets.remove(bullet)
 
 
 def update_screen(ai_settings, screen, ship, bullets) -> None:
-    """Ekrandakı obyektləri yeniləyir və yeni kadrı çəkir."""
+    """Ekrandakı obyektləri yeniləyir və yeni kadrı göstərir."""
     screen.fill(ai_settings.bg_color)
 
+    # Bütün güllələri gəmi və düşmənlərin arxasında çəkir.
     for bullet in bullets.sprites():
         bullet.draw_bullet()
 
