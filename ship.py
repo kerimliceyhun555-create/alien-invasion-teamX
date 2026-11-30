@@ -10,7 +10,7 @@ class Ship:
         self.screen = screen
         self.ai_settings = ai_settings
 
-        # Gəmi şəklini yüklə və ölçüləndir
+        # Gəmi şəklini yüklə və ölçüləndir (fayl yolunu öz qovluq/şəkil adına uyğunlaşdırın)
         image = pygame.image.load("assets/ship.png").convert_alpha()
         self.image = pygame.transform.scale(
             image, (ai_settings.ship_width, ai_settings.ship_height)
