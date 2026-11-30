@@ -2,6 +2,7 @@ import pygame
 from settings import Settings
 
 
+
 class Ship:
     """Oyunçunun gəmisini, şəklini, mövqeyini və hərəkətini idarə edən sinif."""
 
