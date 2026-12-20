@@ -44,7 +44,7 @@ class AlienInvasion:
                 gf.update_bullets(self)
                 gf.update_aliens(self)
             gf.update_screen(self)
-            self.clock.tick(self.settings.fps)
+            self.clock.tick(getattr(self.settings, "fps", 60))
 
 
 if __name__ == "__main__":
