@@ -1,5 +1,4 @@
 import pygame.font
-from pygame.sprite import Group
 from ship import Ship
 
 
@@ -54,16 +53,17 @@ class Scoreboard:
         self.coins_rect.top = self.level_rect.bottom + 8
 
     def prep_ships(self) -> None:
-        self.ships = Group()
+        self.ships = []
         for ship_number in range(self.stats.ships_left):
             ship = Ship(self.ai_settings, self.screen)
             ship.rect.x = 10 + ship_number * ship.rect.width
             ship.rect.y = 10
-            self.ships.add(ship)
+            self.ships.append(ship)
 
     def show_score(self) -> None:
         self.screen.blit(self.score_image, self.score_rect)
         self.screen.blit(self.high_score_image, self.high_score_rect)
         self.screen.blit(self.level_image, self.level_rect)
         self.screen.blit(self.coins_image, self.coins_rect)
-        self.ships.draw(self.screen)
+        for ship in self.ships:
+            ship.blitme()
