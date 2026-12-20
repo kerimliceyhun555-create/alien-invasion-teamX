@@ -30,19 +30,35 @@ class AlienInvasion:
         self.ship = Ship(self.settings, self.screen)
         self.bullets = Group()
         self.aliens = Group()
+        self.alien_bullets = Group()
+        self.boss_group = Group()
 
         self.store_open = False
-        self.status_message = "B: Mağaza | Space: Atəş | P: Pauza"
+        self.inventory_open = False
+        self.store_page = 0
+        self.inventory_page = 0
+        self.game_over = False
+        self.blood_drops = []
+        self.last_alien_shot_time = pygame.time.get_ticks()
+        self.menu_buttons = {}
+        self.status_message = "B: Store | I: Inventory | Space: Fire | Q: Quit"
 
-        gf.create_fleet(self.settings, self.screen, self.ship, self.aliens)
+        gf.create_fleet(self.settings, self.screen, self.ship, self.aliens, self.stats, self.boss_group)
 
     def run_game(self) -> None:
         while True:
             gf.check_events(self)
-            if self.stats.game_active and not self.store_open:
+            paused = self.store_open or self.inventory_open
+            if self.stats.game_active and not paused and not self.game_over:
                 self.ship.update()
                 gf.update_bullets(self)
                 gf.update_aliens(self)
+                gf.update_boss(self)
+                gf.update_enemy_bullets(self)
+            elif not self.stats.game_active and not self.game_over and not paused:
+                gf.update_menu_background(self)
+            elif self.game_over and not paused:
+                gf.update_blood_rain(self)
             gf.update_screen(self)
             self.clock.tick(getattr(self.settings, "fps", 60))
 
